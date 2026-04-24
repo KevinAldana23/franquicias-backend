@@ -224,7 +224,7 @@ curl -X PUT http://localhost:8080/api/franquicias/FQ-001/sucursales/SU-001/produ
 
 ## 🎉 **Ventajas Competitivas para Prueba Técnica**
 
-### 🏆 **Demonstración de Conocimientos Senior**
+### 🏆 **Demonstración de Conocimientos**
 - **Arquitectura limpia** con separación de responsabilidades
 - **Programación reactiva** moderna y escalable
 - **Principios SOLID** aplicados correctamente
