@@ -1,0 +1,14 @@
+# Configuración de la aplicación Franquicias
+server:
+  port: 8080
+
+# Configuración de MongoDB Reactivo
+spring:
+  data:
+    mongodb:
+      uri: mongodb://mongo:27017/franquiciasdb
+
+# Configuración de logging
+logging:
+  level:
+    com.empresa.franquicias: DEBUG

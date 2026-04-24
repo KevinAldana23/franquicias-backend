@@ -1,0 +1,297 @@
+{
+	"info": {
+		"_postman_id": "franquicias-api-collection",
+		"name": "API Franquicias - Prueba Técnica",
+		"description": "Colección completa para probar la API de Franquicias con Spring Boot WebFlux y MongoDB",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🧪 Test de Conexión",
+			"item": [
+				{
+					"name": "GET - Test API",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/test",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "test"]
+						},
+						"description": "Endpoint de prueba para verificar que la API está funcionando"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🏢 Gestión de Franquicias",
+			"item": [
+				{
+					"name": "POST - Crear Franquicia",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Franquicia Tecnológica\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias"]
+						},
+						"description": "Crea una nueva franquicia. Guarda el ID retornado para usar en otros endpoints."
+					},
+					"response": []
+				},
+				{
+					"name": "GET - Listar Todas las Franquicias",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias"]
+						},
+						"description": "Lista todas las franquicias existentes en la base de datos"
+					},
+					"response": []
+				},
+				{
+					"name": "PUT - Actualizar Nombre Franquicia",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\"Franquicia Actualizada\""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/nombre",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "nombre"]
+						},
+						"description": "Actualiza el nombre de una franquicia existente. Reemplaza {{franquiciaId}} con un ID real."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🏪 Gestión de Sucursales",
+			"item": [
+				{
+					"name": "POST - Agregar Sucursal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Sucursal Central\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales"]
+						},
+						"description": "Agrega una nueva sucursal a una franquicia existente. Reemplaza {{franquiciaId}} con un ID real."
+					},
+					"response": []
+				},
+				{
+					"name": "PUT - Actualizar Nombre Sucursal",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\"Sucursal Renovada\""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/nombre",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "nombre"]
+						},
+						"description": "Actualiza el nombre de una sucursal existente. Reemplaza los IDs con valores reales."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📦 Gestión de Productos",
+			"item": [
+				{
+					"name": "POST - Agregar Producto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Laptop Gaming\",\n  \"stock\": 50\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/productos",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "productos"]
+						},
+						"description": "Agrega un nuevo producto a una sucursal existente. Reemplaza los IDs con valores reales."
+					},
+					"response": []
+				},
+				{
+					"name": "PUT - Modificar Stock (Válido)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "75"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/productos/{{productoId}}/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "productos", "{{productoId}}", "stock"]
+						},
+						"description": "Modifica el stock de un producto existente a un valor válido. Reemplaza los IDs con valores reales."
+					},
+					"response": []
+				},
+				{
+					"name": "PUT - Modificar Stock (Inválido - Debe Fallar)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "-10"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/productos/{{productoId}}/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "productos", "{{productoId}}", "stock"]
+						},
+						"description": "Intenta modificar el stock a un valor negativo. Debe devolver HTTP 400."
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE - Eliminar Producto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/productos/{{productoId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "productos", "{{productoId}}"]
+						},
+						"description": "Elimina un producto existente. Reemplaza los IDs con valores reales."
+					},
+					"response": []
+				},
+				{
+					"name": "PUT - Actualizar Nombre Producto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\"Producto Actualizado\""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/sucursales/{{sucursalId}}/productos/{{productoId}}/nombre",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "sucursales", "{{sucursalId}}", "productos", "{{productoId}}", "nombre"]
+						},
+						"description": "Actualiza el nombre de un producto existente. Reemplaza los IDs con valores reales."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📊 Consultas Especiales",
+			"item": [
+				{
+					"name": "GET - Productos con Mayor Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/franquicias/{{franquiciaId}}/productos-mayor-stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "franquicias", "{{franquiciaId}}", "productos-mayor-stock"]
+						},
+						"description": "Obtiene el producto con mayor stock por cada sucursal de una franquicia. Reemplaza {{franquiciaId}} con un ID real."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "franquiciaId",
+			"value": "reemplazar-con-id-real",
+			"type": "string"
+		},
+		{
+			"key": "sucursalId",
+			"value": "reemplazar-con-id-real",
+			"type": "string"
+		},
+		{
+			"key": "productoId",
+			"value": "reemplazar-con-id-real",
+			"type": "string"
+		}
+	]
+}

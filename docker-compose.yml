@@ -1,0 +1,56 @@
+# Docker Compose LIMPIO - Sin validaciones MongoDB
+# Arquitecto Backend Senior - Configuración definitiva
+
+services:
+  # Aplicación Spring Boot Reactiva
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: franquicias-backend-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      # Configuración MongoDB SIN autenticación para evitar problemas
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo:27017/franquiciasdb
+      # Optimizaciones JVM para contenedores
+      - JAVA_OPTS=-Xmx512m -Xms256m -XX:+UseG1GC -XX:+UseContainerSupport
+      # Perfil de Spring
+      - SPRING_PROFILES_ACTIVE=dev
+    networks:
+      - franquicias-network
+    restart: unless-stopped
+
+  # Base de datos MongoDB LIMPIA
+  mongo:
+    image: mongo:7.0
+    container_name: mongo_franquicias
+    ports:
+      - "27017:27017"
+    environment:
+      # SIN configuración de autenticación para evitar problemas
+      - MONGO_INITDB_DATABASE=franquiciasdb
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - franquicias-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+# Volúmenes persistentes
+volumes:
+  mongo_data:
+    driver: local
+
+# Red personalizada
+networks:
+  franquicias-network:
+    driver: bridge
